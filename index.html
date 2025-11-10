@@ -161,9 +161,10 @@
                     message.textContent = "Too low! Thoda bada Socho bhai"
                 } else {
                     message.textContent = `🎉 Correct! The number was ${Randomnumberguess} and you are achieved this in ${attempts} attempts`;
+                    clearInterval(timerInterval);
                     playagain.style.display = "inline-block";
+                    guessInput.disabled = true;
                 }
-                clearInterval(timerInterval);
                 guessInput.value = "";
 
             }
