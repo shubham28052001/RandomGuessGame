@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randomnumberguess</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #4a67e6, #08000f);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            /* align-items: center; */
+
+        }
+
+        .game-container {
+            background: rgba(245, 245, 245, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            width: 90%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #23c3ef, #3bfba1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            font-size: 30px;
+            border: none;
+            height: 70px;
+            border-radius: 8px;
+            outline: none;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            background: #00c6ff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            padding: 20px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0072ff;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            min-height: 30px;
+        }
+
+        #playagain {
+            display: none;
+            background: #00ff88;
+            color: #000;
+        }
+
+        #timer {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00ffcc;
+            text-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>Guess My Hidden Number!</h1>
+        <input type="number" id="guessInput" inputmode="numeric" pattern="[0-9]*">
+        <button onclick="checkGuess()">Submit guess</button>
+        <p id="message"></p>
+        <p id="timer"></p>
+        <button id="playagain" onclick="Resetgame()">Play Again</button>
+    </div>
+
+
+
+    <script>
+        let Randomnumberguess = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+        let timeLeft = 60;
+        let timerInterval;
+        const guessInput = document.getElementById("guessInput");
+        const message = document.getElementById("message");
+        const playagain = document.getElementById("playagain");
+        const timerDisplay = document.getElementById("timer");
+
+
+        startTimer();
+        function startTimer() {
+            timerDisplay.textContent = `⏱️ Time Left: ${timeLeft}s`;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = `⏱️ Time Left: ${timeLeft}s`;
+
+                if (timeLeft < 0) {
+                    clearInterval(timerInterval);
+                    message.textContent = "⌛ Time's up! You lost!";
+                    guessInput.disabled = true;
+                    playagain.style.display = "inline-block";
+                }
+            }, 1000);
+        }
+
+        function checkGuess() {
+            const guess = Number(guessInput.value);
+
+            attempts++;
+
+            if (!guess || guess < 1 || guess > 100) {
+                message.textContent = "⚠️ Enter a number between 1 and 100!";
+                return
+            } else {
+                if (guess > Randomnumberguess) {
+                    message.textContent = " Too high! Thoda chhota socho bhai"
+                } else if (guess < Randomnumberguess) {
+                    message.textContent = "Too low! Thoda bada Socho bhai"
+                } else {
+                    message.textContent = `🎉 Correct! The number was ${Randomnumberguess} and you are achieved this in ${attempts} attempts`;
+                    playagain.style.display = "inline-block";
+                }
+                clearInterval(timerInterval);
+                guessInput.value = "";
+
+            }
+        }
+
+
+        function Resetgame() {
+            Randomnumberguess = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            timeLeft = 60;                 // timer reset
+            clearInterval(timerInterval);  // purana interval stop
+            startTimer();                  // timer start
+            message.textContent = "";
+            guessInput.disabled = false;   // input enable
+            guessInput.value = "";
+            playagain.style.display = "none";
+        }
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
